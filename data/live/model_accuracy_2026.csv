@@ -10,3 +10,4 @@ Week,Slate Date,Model Version,Elite Picks,Prime Picks,Top-10 Overlap,Top-5 Avg A
 9,Week 9 slate,v0.5 production candidate,1,2,0.400000,24.800000,0.300000,0.200000,7.213986,0.490448,GRADED 2026-11-25 from nflverse Q1 play-by-play; top-10 metrics use frozen published Week 9 ranking
 10,Week 10 slate,v0.5 production candidate,2,2,0.500000,6.600000,0.500000,0.300000,6.646836,0.554756,GRADED 2026-11-25 from nflverse Q1 play-by-play; top-10 metrics use frozen published Week 10 ranking
 11,Week 11 slate,v0.5 production candidate,1,5,0.300000,17.200000,0.200000,0.000000,6.711608,0.602981,GRADED 2026-11-25 from nflverse Q1 play-by-play; top-10 metrics use frozen published Week 11 ranking
+12,Week 12 slate,v0.5 production candidate,1,1,0.500000,23.800000,0.500000,0.500000,8.828682,0.554957,GRADED 2026-12-02 from nflverse Q1 play-by-play; top-10 metrics use frozen published Week 12 ranking
