@@ -1,15 +1,15 @@
 {
-  "target_week": 13,
-  "completed_week": 12,
+  "target_week": 14,
+  "completed_week": 13,
   "row_counts": {
     "current_week_model": 64,
     "rb_window_board": 192,
-    "rb_td_receiving_outlook": 56,
-    "rb_window_game_log": 2523,
-    "weekly_archive": 717,
-    "weekly_results": 717,
-    "usage_leaders": 1218,
-    "matchup_pace": 358,
+    "rb_td_receiving_outlook": 60,
+    "rb_window_game_log": 2718,
+    "weekly_archive": 781,
+    "weekly_results": 781,
+    "usage_leaders": 1316,
+    "matchup_pace": 386,
     "rb_roles": 96,
     "defense_monitor": 32,
     "defensive_injury_status": 32
@@ -19,121 +19,121 @@
       "rank": 1,
       "player": "Bijan Robinson",
       "team": "ATL",
-      "opponent": "DET",
-      "exp_player_q1_yds": 23.158121508207234,
-      "v05_candidate_score": 82.29194819930555,
+      "opponent": "CLE",
+      "exp_player_q1_yds": 31.40826951785758,
+      "v05_candidate_score": 91.0104131652661,
       "prime_label": "ELITE",
-      "injury_status": "Official Week 13 game-status report not yet filed for this matchup as of 2026-12-02 03:00 CT"
+      "injury_status": "Official Week 14 game-status report not yet filed for this matchup as of 2026-12-09 03:00 CT"
     },
     {
       "rank": 2,
       "player": "James Cook III",
       "team": "BUF",
-      "opponent": "NE",
-      "exp_player_q1_yds": 24.585652887309678,
-      "v05_candidate_score": 81.27539986037576,
+      "opponent": "GB",
+      "exp_player_q1_yds": 22.663668062155615,
+      "v05_candidate_score": 78.51942749227598,
       "prime_label": "PRIME",
-      "injury_status": "Official Week 13 game-status report not yet filed for this matchup as of 2026-12-02 03:00 CT"
+      "injury_status": "Official Week 14 game-status report not yet filed for this matchup as of 2026-12-09 03:00 CT"
     },
     {
       "rank": 3,
-      "player": "Jahmyr Gibbs",
-      "team": "DET",
-      "opponent": "ATL",
-      "exp_player_q1_yds": 24.91450880258653,
-      "v05_candidate_score": 77.62192827807486,
+      "player": "Tony Pollard",
+      "team": "TEN",
+      "opponent": "DET",
+      "exp_player_q1_yds": 20.129164139337963,
+      "v05_candidate_score": 74.99361019607844,
       "prime_label": "PRIME",
-      "injury_status": "Official Week 13 game-status report not yet filed for this matchup as of 2026-12-02 03:00 CT"
+      "injury_status": "Official Week 14 game-status report not yet filed for this matchup as of 2026-12-09 03:00 CT"
     },
     {
       "rank": 4,
-      "player": "Javonte Williams",
-      "team": "DAL",
-      "opponent": "SEA",
-      "exp_player_q1_yds": 21.29329194332478,
-      "v05_candidate_score": 75.66427675935829,
-      "prime_label": "PRIME",
-      "injury_status": "Official Week 13 game-status report not yet filed for this matchup as of 2026-12-02 03:00 CT"
+      "player": "Derrick Henry",
+      "team": "BAL",
+      "opponent": "TB",
+      "exp_player_q1_yds": 19.763356459871726,
+      "v05_candidate_score": 73.73391247058822,
+      "prime_label": "STRONG",
+      "injury_status": "Official Week 14 game-status report not yet filed for this matchup as of 2026-12-09 03:00 CT"
     },
     {
       "rank": 5,
-      "player": "Tony Pollard",
-      "team": "TEN",
-      "opponent": "WAS",
-      "exp_player_q1_yds": 19.095401155788572,
-      "v05_candidate_score": 75.36146919786096,
-      "prime_label": "PRIME",
-      "injury_status": "Official Week 13 game-status report not yet filed for this matchup as of 2026-12-02 03:00 CT"
+      "player": "Jonathan Taylor",
+      "team": "IND",
+      "opponent": "PHI",
+      "exp_player_q1_yds": 19.98641355517159,
+      "v05_candidate_score": 72.16768580236416,
+      "prime_label": "STRONG",
+      "injury_status": "Official Week 14 game-status report not yet filed for this matchup as of 2026-12-09 03:00 CT"
     },
     {
       "rank": 6,
-      "player": "Bucky Irving",
-      "team": "TB",
-      "opponent": "LAC",
-      "exp_player_q1_yds": 19.55141924135137,
-      "v05_candidate_score": 72.7299604210712,
+      "player": "Jahmyr Gibbs",
+      "team": "DET",
+      "opponent": "TEN",
+      "exp_player_q1_yds": 19.899282027993628,
+      "v05_candidate_score": 70.9672348234544,
       "prime_label": "STRONG",
-      "injury_status": "Official Week 13 game-status report not yet filed for this matchup as of 2026-12-02 03:00 CT"
+      "injury_status": "Ankle injury after Week 13; avoided a major injury but official Week 14 game status remains pending"
     },
     {
       "rank": 7,
-      "player": "Jaylen Warren",
-      "team": "PIT",
-      "opponent": "HOU",
-      "exp_player_q1_yds": 18.10209603976033,
-      "v05_candidate_score": 65.83605087512282,
-      "prime_label": "WATCH",
-      "injury_status": "Official Week 13 game-status report not yet filed for this matchup as of 2026-12-02 03:00 CT"
+      "player": "Bucky Irving",
+      "team": "TB",
+      "opponent": "BAL",
+      "exp_player_q1_yds": 18.77679127024847,
+      "v05_candidate_score": 69.85520823307168,
+      "prime_label": "STRONG",
+      "injury_status": "Official Week 14 game-status report not yet filed for this matchup as of 2026-12-09 03:00 CT"
     },
     {
       "rank": 8,
-      "player": "Christian McCaffrey",
-      "team": "SF",
-      "opponent": "NYG",
-      "exp_player_q1_yds": 18.385267150085404,
-      "v05_candidate_score": 63.5015828614397,
-      "prime_label": "WATCH",
-      "injury_status": "Official Week 13 game-status report not yet filed for this matchup as of 2026-12-02 03:00 CT"
+      "player": "Kenneth Walker III",
+      "team": "KC",
+      "opponent": "CIN",
+      "exp_player_q1_yds": 17.221685082271478,
+      "v05_candidate_score": 68.14114245184923,
+      "prime_label": "STRONG",
+      "injury_status": "Official Week 14 game-status report not yet filed for this matchup as of 2026-12-09 03:00 CT"
     },
     {
       "rank": 9,
-      "player": "Quinshon Judkins",
-      "team": "CLE",
-      "opponent": "CIN",
-      "exp_player_q1_yds": 15.183559882642957,
-      "v05_candidate_score": 59.920622822969975,
+      "player": "Omarion Hampton",
+      "team": "LAC",
+      "opponent": "LV",
+      "exp_player_q1_yds": 19.874715959164714,
+      "v05_candidate_score": 65.08148786112339,
       "prime_label": "WATCH",
-      "injury_status": "Official Week 13 game-status report not yet filed for this matchup as of 2026-12-02 03:00 CT"
+      "injury_status": "Official Week 14 game-status report not yet filed for this matchup as of 2026-12-09 03:00 CT"
     },
     {
       "rank": 10,
-      "player": "Chase Brown",
-      "team": "CIN",
-      "opponent": "CLE",
-      "exp_player_q1_yds": 18.326080381398786,
-      "v05_candidate_score": 59.8188679845523,
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "opponent": "NO",
+      "exp_player_q1_yds": 21.950407911506463,
+      "v05_candidate_score": 63.188447490196076,
       "prime_label": "WATCH",
-      "injury_status": "Official Week 13 game-status report not yet filed for this matchup as of 2026-12-02 03:00 CT"
+      "injury_status": "Official Week 14 game-status report not yet filed for this matchup as of 2026-12-09 03:00 CT"
     }
   ],
   "latest_accuracy": {
-    "Week": 12,
-    "Slate Date": "Week 12 slate",
+    "Week": 13,
+    "Slate Date": "Week 13 slate",
     "Model Version": "v0.5 production candidate",
     "Elite Picks": 1,
-    "Prime Picks": 1,
-    "Top-10 Overlap": 0.5,
-    "Top-5 Avg Actual Q1 Yds": 23.8,
-    "20+ Hit Rate": 0.5,
-    "25+ Hit Rate": 0.5,
-    "MAE": 8.828681765625,
-    "Spearman": 0.5549567059744727,
-    "Notes": "GRADED 2026-12-02 from nflverse Q1 play-by-play; top-10 metrics use frozen published Week 12 ranking"
+    "Prime Picks": 4,
+    "Top-10 Overlap": 0.2,
+    "Top-5 Avg Actual Q1 Yds": 13.8,
+    "20+ Hit Rate": 0.2,
+    "25+ Hit Rate": 0.2,
+    "MAE": 7.661431953125,
+    "Spearman": 0.41880211425359465,
+    "Notes": "GRADED 2026-12-09 from nflverse Q1 play-by-play; top-10 metrics use frozen published Week 13 ranking"
   },
   "public_defense_worst": [
     {
       "team": "CLE",
-      "current_q1_rush_yds_allowed_per_game": 50.45454545454545,
+      "current_q1_rush_yds_allowed_per_game": 48.166666666666664,
       "current_public_rush_def_rank": 32
     },
     {
@@ -143,28 +143,26 @@
     },
     {
       "team": "NO",
-      "current_q1_rush_yds_allowed_per_game": 37.0,
+      "current_q1_rush_yds_allowed_per_game": 34.75,
       "current_public_rush_def_rank": 30
     },
     {
-      "team": "ATL",
-      "current_q1_rush_yds_allowed_per_game": 33.63636363636363,
+      "team": "CAR",
+      "current_q1_rush_yds_allowed_per_game": 33.666666666666664,
       "current_public_rush_def_rank": 29
     },
     {
-      "team": "NE",
-      "current_q1_rush_yds_allowed_per_game": 33.36363636363637,
+      "team": "ATL",
+      "current_q1_rush_yds_allowed_per_game": 32.916666666666664,
       "current_public_rush_def_rank": 28
     }
   ],
   "validation": {
-    "schedule_games": 14,
-    "schedule_team_rows": 28,
+    "schedule_games": 15,
+    "schedule_team_rows": 30,
     "bye_teams": [
-      "BAL",
-      "IND",
-      "LV",
-      "NYJ"
+      "ARI",
+      "DAL"
     ],
     "reciprocal_alignment": true,
     "model_unique": true,
@@ -172,9 +170,9 @@
     "game_log_unique": true,
     "role_share_sanity": true,
     "completed_game_reconciliation": true,
-    "source_timestamp": "2026-12-02 03:00 CT",
+    "source_timestamp": "2026-12-09 03:00 CT",
     "sharp_proprietary_stale": true,
-    "sharp_public_week13_current": true,
+    "sharp_public_week14_current": true,
     "injury_reports_incomplete_for_sunday": true
   }
 }

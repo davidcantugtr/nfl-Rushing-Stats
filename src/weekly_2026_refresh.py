@@ -21,11 +21,11 @@ PROCESSED.mkdir(parents=True, exist_ok=True)
 ARCHIVE.mkdir(parents=True, exist_ok=True)
 
 SEASON = 2026
-TARGET_WEEK = 13
-COMPLETED_WEEK = 12
-REFRESH_DATE = "2026-12-02"
-REFRESH_CT = "2026-12-02 03:00 CT"
-OUTGOING_PUBLISHED = "2026-11-25"
+TARGET_WEEK = 14
+COMPLETED_WEEK = 13
+REFRESH_DATE = "2026-12-09"
+REFRESH_CT = "2026-12-09 03:00 CT"
+OUTGOING_PUBLISHED = "2026-12-02"
 DEPTH_URL = "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv"
 PBP_URL = "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
 ROSTER_URL = "https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_2026.csv"
@@ -41,26 +41,29 @@ WEIGHTS = {
     "confidence": 0.05,
 }
 
-DEFAULT_INJURY = "Official Week 13 game-status report not yet filed for this matchup as of 2026-12-02 03:00 CT"
+DEFAULT_INJURY = "Official Week 14 game-status report not yet filed for this matchup as of 2026-12-09 03:00 CT"
 INJURY = {
-    "kenneth walker": ("Full participation Monday and Tuesday on the official Week 13 report; returning from a three-game groin absence, final designation pending", 0.90),
-    "kyren williams": ("Limited Monday and Tuesday on the official Week 13 report (toe); final designation pending", 0.84),
-    "josh jacobs": ("Finger surgery absence; reported expected back for Week 13, but the official Week 13 practice/game designation was not yet filed", 0.76),
-    "bhayshul tuten": ("Missed Week 12 with ankle/foot injury; official Week 13 practice/game designation pending", 0.66),
-    "cam skattebo": ("Reported calf tightness after Week 12; official Week 13 practice/game designation pending", 0.80),
-    "saquon barkley": ("Exited Week 12 with a stinger/neck issue; official Week 13 practice/game designation pending", 0.78),
-    "bam knight": ("Back issue reported after Week 12; official Week 13 practice/game designation pending", 0.84),
+    "rhamondre stevenson": ("FULL — official Week 14 Tuesday practice report", 1.0),
+    "jahmyr gibbs": ("Ankle injury after Week 13; avoided a major injury but official Week 14 game status remains pending", 0.72),
+    "isiah pacheco": ("Back/return-from-IR uncertainty; Detroit prepared to activate if Gibbs cannot play", 0.70),
+    "kyren williams": ("Turf-toe limitation and reduced Week 13 workload; official Week 14 game status pending", 0.72),
+    "cam skattebo": ("Calf injury; official Week 14 game status pending", 0.72),
+    "tyrone tracy": ("Hamstring injury; official Week 14 game status pending", 0.72),
+    "tyjae spears": ("OUT — knee injury on current Week 14 public injury ledger", 0.0),
+    "kimani vidal": ("OUT — knee injury on current Week 14 public injury ledger", 0.0),
+    "breece hall": ("Missed Week 13 with quadriceps injury; official Week 14 game status pending", 0.68),
+    "saquon barkley": ("Missed Week 13 with hamstring injury; official Week 14 game status pending", 0.68),
 }
 
-# Sharp's free Week 13 matchup table was reproducibly accessible on 2026-12-02.
-# These are the opponent-adjusted public rushing-defense ranks for the 28 active
-# defenses. Bye teams have no Week 13 matchup row and therefore remain blank.
+# Sharp's free Week 14 matchup table was reproducibly accessible on 2026-12-09.
+# These are the opponent-adjusted public rushing-defense ranks for the 30 active
+# defenses. Bye teams have no Week 14 matchup row and therefore remain blank.
 CURRENT_SHARP_PUBLIC_DWEF_BY_DEF = {
-    "LA": 1, "DEN": 2, "JAX": 3, "SEA": 5, "PIT": 6, "MIN": 7,
-    "ARI": 8, "PHI": 9, "KC": 10, "NO": 11, "TB": 12, "DET": 13,
-    "CHI": 14, "CLE": 15, "NE": 16, "SF": 17, "NYG": 18, "LAC": 19,
-    "HOU": 20, "ATL": 21, "MIA": 22, "CIN": 23, "WAS": 24, "GB": 25,
-    "CAR": 26, "TEN": 27, "BUF": 28, "DAL": 30,
+    "LA": 1, "JAX": 2, "SEA": 3, "DEN": 4, "KC": 5, "BAL": 6,
+    "PIT": 7, "DET": 8, "TB": 9, "LAC": 10, "MIN": 11, "NO": 12,
+    "PHI": 13, "CHI": 14, "NE": 15, "WAS": 16, "ATL": 17, "HOU": 19,
+    "CLE": 20, "NYG": 21, "SF": 22, "MIA": 23, "CIN": 24, "TEN": 25,
+    "BUF": 26, "CAR": 27, "IND": 28, "GB": 29, "NYJ": 30, "LV": 32,
 }
 SHARP_PUBLIC_URL = "https://www.sharpfootballanalysis.com/analysis/nfl-matchups/"
 
@@ -69,8 +72,10 @@ def injury_info(player: object, team: object) -> tuple[str, float]:
     key = norm_name(player)
     if key in INJURY:
         return INJURY[key]
-    if str(team) in {"KC", "LA"}:
-        return ("No RB limitation listed on the Tuesday official Week 13 report", 1.0)
+    if str(team) == "NE":
+        return ("No RB limitation listed beyond Rhamondre Stevenson (full) on the Tuesday official Week 14 report", 1.0)
+    if str(team) == "MIN":
+        return ("No active RB limitation listed on the Tuesday official Week 14 report", 1.0)
     return (DEFAULT_INJURY, 1.0)
 
 
@@ -117,7 +122,7 @@ def clean_pbp(pbp: pd.DataFrame) -> pd.DataFrame:
 def build_window_logs(reg: pd.DataFrame, roster: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     games = reg[["game_id", "week", "home_team", "away_team"]].drop_duplicates("game_id")
     counts = games.groupby("week")["game_id"].nunique().to_dict()
-    expected = {1: 16, 2: 16, 3: 16, 4: 16, 5: 15, 6: 14, 7: 14, 8: 14, 9: 15, 10: 14, 11: 13, 12: 16}
+    expected = {1: 16, 2: 16, 3: 16, 4: 16, 5: 15, 6: 14, 7: 14, 8: 14, 9: 15, 10: 14, 11: 13, 12: 16, 13: 14}
     if counts != expected:
         raise AssertionError(f"Completed-game coverage mismatch for Weeks 1-{COMPLETED_WEEK}: {counts}")
     home = games.assign(team=games.home_team, opponent=games.away_team, site="H")
@@ -377,7 +382,7 @@ def build_model(depth: pd.DataFrame, team_log: pd.DataFrame, rb_log: pd.DataFram
                     "proj_team_q1_yds": 0.0, "exp_player_q1_yds": 0.0,
                     "floor": 0.0, "ceiling": 0.0, "prob20_proxy": 0.0, "prob25_proxy": 0.0,
                     "v05_candidate_score": 0.0, "prime_label": "PASS", "public_def_rank": np.nan,
-                    "def_input_used": "BYE — no matchup", "def_source_status": "Sharp proprietary Week 4 snapshot preserved — STALE; no Week 13 public matchup row for bye",
+                    "def_input_used": "BYE — no matchup", "def_source_status": "Sharp proprietary Week 4 snapshot preserved — STALE; no Week 14 public matchup row for bye",
                     "injury_status": "BYE",
                     "avg_rush_att_per_game": float(r.avg_rush_att_per_game) if pd.notna(r.avg_rush_att_per_game) else 0.0,
                     "opp_avg_ypc_allowed": np.nan, "volume_x_ypc_proj_rush_yds": 0.0,
@@ -428,8 +433,8 @@ def build_model(depth: pd.DataFrame, team_log: pd.DataFrame, rb_log: pd.DataFram
                 "floor": max(0, exp_yards - 0.75 * hist_std), "ceiling": exp_yards + 0.75 * hist_std,
                 "prob20_proxy": normal_over(exp_yards, hist_std, 20), "prob25_proxy": normal_over(exp_yards, hist_std, 25),
                 "v05_candidate_score": score, "prime_label": tier, "public_def_rank": int(r.public_def_rank),
-                "def_input_used": f"60% nflverse Weeks 1–12 Q1 rank + 40% Sharp public Week 13 rank ({int(sharp_public_rank)})",
-                "def_source_status": "Sharp proprietary Week 4 snapshot preserved separately — STALE; current Sharp public Week 13 matchup rank verified",
+                "def_input_used": f"60% nflverse Weeks 1–13 Q1 rank + 40% Sharp public Week 14 rank ({int(sharp_public_rank)})",
+                "def_source_status": "Sharp proprietary Week 4 snapshot preserved separately — STALE; current Sharp public Week 14 matchup rank verified",
                 "injury_status": r.injury_status,
                 "avg_rush_att_per_game": float(r.avg_rush_att_per_game) if pd.notna(r.avg_rush_att_per_game) else 0.0,
                 "opp_avg_ypc_allowed": float(r.opp_avg_ypc_allowed),
@@ -455,16 +460,16 @@ def build_model(depth: pd.DataFrame, team_log: pd.DataFrame, rb_log: pd.DataFram
     defense["sharp_status"] = "STALE — last verified Week 4 snapshot"
     defense["current_q1_rush_yds_allowed_per_game"] = defense.q1_allowed
     defense["current_public_rush_def_rank"] = defense.public_def_rank
-    defense["sharp_public_week13_rank"] = defense.team.map(CURRENT_SHARP_PUBLIC_DWEF_BY_DEF).astype("Int64")
-    defense["sharp_public_verified"] = defense.sharp_public_week13_rank.notna().map({True: "CURRENT — verified 2026-12-02", False: "NO WEEK 13 MATCHUP ROW — bye"})
+    defense["sharp_public_week14_rank"] = defense.team.map(CURRENT_SHARP_PUBLIC_DWEF_BY_DEF).astype("Int64")
+    defense["sharp_public_verified"] = defense.sharp_public_week14_rank.notna().map({True: "CURRENT — verified 2026-12-09", False: "NO WEEK 14 MATCHUP ROW — bye"})
     defense["model_def_input"] = np.where(
-        defense.sharp_public_week13_rank.notna(),
-        0.60 * defense.public_def_rank + 0.40 * defense.sharp_public_week13_rank.astype(float),
+        defense.sharp_public_week14_rank.notna(),
+        0.60 * defense.public_def_rank + 0.40 * defense.sharp_public_week14_rank.astype(float),
         defense.public_def_rank,
     )
-    defense["model_source_used"] = "nflverse 2026 Weeks 1–12 Q1 rank + current Sharp public Week 13 matchup rank"
+    defense["model_source_used"] = "nflverse 2026 Weeks 1–13 Q1 rank + current Sharp public Week 14 matchup rank"
     defense["integrity_note"] = "Sharp proprietary Week 4 value preserved and stale; inaccessible proprietary values were not guessed"
-    defense = defense[["team", "sharp_rush_def_rank", "sharp_last_verified", "sharp_status", "sharp_public_week13_rank", "sharp_public_verified", "current_q1_rush_yds_allowed_per_game", "current_public_rush_def_rank", "model_def_input", "model_source_used", "integrity_note"]].sort_values("team")
+    defense = defense[["team", "sharp_rush_def_rank", "sharp_last_verified", "sharp_status", "sharp_public_week14_rank", "sharp_public_verified", "current_q1_rush_yds_allowed_per_game", "current_public_rush_def_rank", "model_def_input", "model_source_used", "integrity_note"]].sort_values("team")
     return model, dash, defense
 
 
@@ -506,7 +511,7 @@ def build_board(model: pd.DataFrame, team_log: pd.DataFrame, rb_log: pd.DataFram
                 "neutral_rush_yds": base_player, "leading_rush_yds": base_player * 1.10, "script_adjusted_rush_yds": base_player,
                 "floor": max(0, base_player - 0.75 * sd), "ceiling": base_player + 0.75 * sd,
                 "model_benchmark_yards": benchmark, "model_benchmark_probability": prob,
-                "probability_source": "2025 baseline + completed 2026 Weeks 1–12 window distribution",
+                "probability_source": "2025 baseline + completed 2026 Weeks 1–13 window distribution",
                 "sportsbook_market": "", "consensus_line": np.nan, "sportsbook_over_probability": np.nan,
                 "model_over_probability": np.nan, "probability_edge": np.nan, "sportsbook_count": 0,
                 "odds_status": "MODEL ONLY — NO VERIFIED LINE", "opportunity_score": score, "tier": tier,
@@ -523,8 +528,8 @@ def build_board(model: pd.DataFrame, team_log: pd.DataFrame, rb_log: pd.DataFram
 def build_td_receiving_outlook(model: pd.DataFrame, usage: pd.DataFrame, pace: pd.DataFrame, reg: pd.DataFrame) -> pd.DataFrame:
     """Build full-game, model-derived TD and receiving probabilities for active RBs."""
     active = model.loc[~model.opponent.eq("BYE")].copy()
-    if len(active) != 56:
-        raise AssertionError(f"Expected 56 active RB rows for Week 13, got {len(active)}")
+    if len(active) != 60:
+        raise AssertionError(f"Expected 60 active RB rows for Week 14, got {len(active)}")
 
     u = usage.copy()
     u["player_key"] = u["Player"].map(norm_name)
@@ -606,10 +611,10 @@ def build_td_receiving_outlook(model: pd.DataFrame, usage: pd.DataFrame, pace: p
             insight = f"Strong DWEF rank; elevated {ypc:.2f} YPC signal"
         else:
             insight = f"Mixed run matchup; {ypc:.2f} YPC allowed"
-        if r.opponent == "LA":
-            insight += "; LA Myles Garrett and Kam Curl limited Tuesday, final status pending"
-        elif r.opponent == "KC":
-            insight += "; KC Peter Woods limited Tuesday, final status pending"
+        if r.opponent == "MIN":
+            insight += "; MIN Andrew Van Ginkel and Kyle Van Noy did not practice Tuesday, final status pending"
+        elif r.opponent == "NE":
+            insight += "; NE Christian Barmore limited Tuesday, final status pending"
         else:
             insight += "; official Sunday defensive game-status report pending"
 
@@ -626,7 +631,7 @@ def build_td_receiving_outlook(model: pd.DataFrame, usage: pd.DataFrame, pace: p
             "Rank": 0, "Week": TARGET_WEEK, "Player": r.player, "Team": r.team, "Opp": r.opponent,
             "Site": r.site, "Role": r.depth_role, "Backfield": r.backfield_type,
             "DWEF Rush Rank": verified_dwef, "Opp YPC Allowed": ypc,
-            "Opponent Defense Insight": insight + ("; Sharp public Week 13 matchup rank verified" if pd.notna(verified_dwef) else "; no current Sharp matchup row — nflverse Q1 rank substituted"),
+            "Opponent Defense Insight": insight + ("; Sharp public Week 14 matchup rank verified" if pd.notna(verified_dwef) else "; no current Sharp matchup row — nflverse Q1 rank substituted"),
             "Avg Rush Att/G": float(r.avg_rush_att_per_game), "Carry Share": float(r.final_carry_share),
             "Avg Targets/G": float(r.avg_targets), "Avg Target Share": float(r.avg_target_share),
             "Pace Factor": pace_factor, "P(1+ TD)": p1_td, "P(2+ TD)": p2_td,
@@ -638,8 +643,8 @@ def build_td_receiving_outlook(model: pd.DataFrame, usage: pd.DataFrame, pace: p
     outlook["Rank"] = range(1, len(outlook) + 1)
     if outlook.duplicated(["Week", "Team", "Player"]).any():
         raise AssertionError("Duplicate TD/receiving outlook player rows detected")
-    if outlook["DWEF Rush Rank"].notna().sum() != 56:
-        raise AssertionError("Expected 56 active RB rows with a verified Sharp public Week 13 matchup rank")
+    if outlook["DWEF Rush Rank"].notna().sum() != 60:
+        raise AssertionError("Expected 60 active RB rows with a verified Sharp public Week 14 matchup rank")
     return outlook
 
 
@@ -717,8 +722,8 @@ def main() -> int:
     prior_results = extract_table(wb["2026 Weekly Results"], 4, 25)
     prior_accuracy = extract_table(wb["Model Accuracy"], 8, 12)
     outgoing["week"] = pd.to_numeric(outgoing.week, errors="coerce")
-    if len(outgoing) != 64 or set(outgoing.week.dropna().astype(int)) != {12}:
-        raise AssertionError(f"Expected frozen 64-row published Week 12 Sheet snapshot, got {len(outgoing)} rows / {set(outgoing.week)}")
+    if len(outgoing) != 64 or set(outgoing.week.dropna().astype(int)) != {13}:
+        raise AssertionError(f"Expected frozen 64-row published Week 13 Sheet snapshot, got {len(outgoing)} rows / {set(outgoing.week)}")
 
     pbp = pd.read_csv(PBP_URL, compression="gzip", low_memory=False)
     roster = pd.read_csv(ROSTER_URL, low_memory=False)
@@ -726,8 +731,8 @@ def main() -> int:
     snaps = pd.read_csv(SNAP_URL, low_memory=False)
     games = pd.read_csv(SCHEDULE_URL, low_memory=False)
     schedule = games.loc[(games.season.eq(SEASON)) & (games.week.eq(TARGET_WEEK)) & games.game_type.eq("REG")].copy()
-    if len(schedule) != 14:
-        raise AssertionError(f"Expected 14 Week {TARGET_WEEK} games and four byes, got {len(schedule)}")
+    if len(schedule) != 15:
+        raise AssertionError(f"Expected 15 Week {TARGET_WEEK} games and two byes, got {len(schedule)}")
     reg = clean_pbp(pbp)
     team_log, rb_log, game_log = build_window_logs(reg, roster)
     pace, usage = build_pace_and_usage(reg, snaps, roster)
@@ -736,7 +741,7 @@ def main() -> int:
     td_receiving = build_td_receiving_outlook(model, usage, pace, reg)
     weekly_archive, results, accuracy = grade_archive(archive, outgoing, rb_log)
     # Preserve historical publication timestamps and grading notes exactly; only
-    # the newly completed Week 12 slate is added during this refresh.
+    # the newly completed Week 13 slate is added during this refresh.
     if len(prior_results):
         prior_results["Week"] = pd.to_numeric(prior_results["Week"], errors="coerce")
         old_refresh = prior_results[["Week", "Team", "Player", "Refreshed"]].drop_duplicates(["Week", "Team", "Player"])
@@ -759,7 +764,7 @@ def main() -> int:
     roles = roles.loc[roles.team_rb_order.le(3), ["team", "player_name", "gsis_id", "team_rb_order", "pos_slot", "pos_rank", "dt"]]
     roles["injury_status"] = roles.apply(lambda r: injury_info(r.player_name, r.team)[0], axis=1)
     roles["depth_source"] = DEPTH_URL
-    roles["data_state"] = "CURRENT DEPTH / OFFICIAL WEEK 13 REPORT WHEN FILED; OTHERWISE PENDING"
+    roles["data_state"] = "CURRENT DEPTH / OFFICIAL WEEK 14 REPORT WHEN FILED; OTHERWISE PENDING"
 
     sched_home = schedule.assign(team=schedule.home_team, opponent=schedule.away_team)
     sched_away = schedule.assign(team=schedule.away_team, opponent=schedule.home_team)
@@ -770,22 +775,22 @@ def main() -> int:
         pd.DataFrame({"game_id": [f"2026_{TARGET_WEEK:02d}_BYE_{t}" for t in bye_teams], "team": bye_teams, "opponent": "BYE"}),
     ], ignore_index=True).sort_values("team")
     defensive_notes = {
-        "KC": ("EARLY FILED", "Nick Bolton and Khyiris Tonga full; Peter Woods limited Tuesday; final game status pending"),
-        "LA": ("EARLY FILED", "Myles Garrett and Kam Curl limited; Tyler Davis full Tuesday; final game status pending"),
+        "MIN": ("EARLY FILED", "Andrew Van Ginkel, Kyle Van Noy and Isaiah Rodgers did not practice Tuesday; Blake Cashman limited; final game status pending"),
+        "NE": ("EARLY FILED", "Christian Barmore and Christian Elliss limited Tuesday; final game status pending"),
     }
     defensive_status = team_sched.copy()
     defensive_status["last_checked"] = REFRESH_CT
     defensive_status["season"] = SEASON
     defensive_status["week"] = TARGET_WEEK
-    defensive_status["report_state"] = defensive_status.team.map(lambda t: defensive_notes.get(t, ("PENDING", "Official Week 13 defensive game-status report not yet filed at 03:00 CT"))[0])
-    defensive_status["defensive_availability_note"] = defensive_status.team.map(lambda t: defensive_notes.get(t, ("PENDING", "Official Week 13 defensive game-status report not yet filed at 03:00 CT"))[1])
+    defensive_status["report_state"] = defensive_status.team.map(lambda t: defensive_notes.get(t, ("PENDING", "Official Week 14 defensive game-status report not yet filed at 03:00 CT"))[0])
+    defensive_status["defensive_availability_note"] = defensive_status.team.map(lambda t: defensive_notes.get(t, ("PENDING", "Official Week 14 defensive game-status report not yet filed at 03:00 CT"))[1])
     defensive_status.loc[defensive_status.opponent.eq("BYE"), "report_state"] = "BYE"
-    defensive_status.loc[defensive_status.opponent.eq("BYE"), "defensive_availability_note"] = "Week 13 bye — no active matchup report"
+    defensive_status.loc[defensive_status.opponent.eq("BYE"), "defensive_availability_note"] = "Week 14 bye — no active matchup report"
     defensive_status["source"] = "https://www.nfl.com/injuries/"
-    defensive_status["source_updated"] = "Accessed 2026-12-02 03:00 CT"
-    defensive_status.to_csv(LIVE / "defensive_injury_status_week13.csv", index=False)
+    defensive_status["source_updated"] = "Accessed 2026-12-09 03:00 CT"
+    defensive_status.to_csv(LIVE / "defensive_injury_status_week14.csv", index=False)
 
-    archive_dir = ARCHIVE / "2026_week_12"
+    archive_dir = ARCHIVE / "2026_week_13"
     archive_dir.mkdir(parents=True, exist_ok=True)
     outgoing.to_csv(archive_dir / "current_week_model.csv", index=False)
     model.to_csv(LIVE / "current_week_model.csv", index=False, float_format="%.6f")
@@ -800,23 +805,23 @@ def main() -> int:
     usage.to_csv(LIVE / "rb_usage_leaders_2026.csv", index=False, float_format="%.6f")
     pace.to_csv(LIVE / "matchup_pace_2026.csv", index=False, float_format="%.6f")
     roles.to_csv(LIVE / "rb_roles_2026.csv", index=False)
-    schedule[["game_id", "gameday", "gametime", "away_team", "home_team"]].to_csv(LIVE / "schedule_week_13.csv", index=False)
+    schedule[["game_id", "gameday", "gametime", "away_team", "home_team"]].to_csv(LIVE / "schedule_week_14.csv", index=False)
     pd.DataFrame([
         {"offense": t, "opponent": model.loc[(model.team.eq(t)) & ~model.opponent.eq("BYE"), "opponent"].iloc[0],
          "public_dwef_rush_rank": CURRENT_SHARP_PUBLIC_DWEF_BY_DEF.get(model.loc[(model.team.eq(t)) & ~model.opponent.eq("BYE"), "opponent"].iloc[0], np.nan),
-         "verified_date": "2026-12-02", "source": SHARP_PUBLIC_URL,
-         "source_label": "Current Sharp public Week 13 matchup Rush Efficiency DEF rank — verified"}
+         "verified_date": "2026-12-09", "source": SHARP_PUBLIC_URL,
+         "source_label": "Current Sharp public Week 14 matchup Rush Efficiency DEF rank — verified"}
         for t in sorted(model.loc[~model.opponent.eq("BYE"), "team"].unique())
-    ]).to_csv(LIVE / "sharp_public_week13_matchup_rush_def.csv", index=False)
+    ]).to_csv(LIVE / "sharp_public_week14_matchup_rush_def.csv", index=False)
 
     status = pd.DataFrame([
         ("season", SEASON), ("current_target_week", TARGET_WEEK), ("latest_completed_week", COMPLETED_WEEK),
-        ("last_model_refresh", REFRESH_DATE), ("next_scheduled_refresh", "2026-12-09 03:00 CT"),
+        ("last_model_refresh", REFRESH_DATE), ("next_scheduled_refresh", "2026-12-16 03:00 CT"),
         ("timezone", "America/Chicago"), ("scoring_version", "v0.5 production candidate + 2026 live calibration"),
         ("source_repo", "davidcantugtr/nfl-Rushing-Stats"),
         ("sharp_status", "STALE — last verified 32/32 Week 4 snapshot on 2026-10-03; not guessed"),
-        ("public_defense_status", "2026 Weeks 1–12 complete; nflverse Q1 rank blended with verified Sharp public Week 13 matchup rank for 28 active defenses"),
-        ("validation_status", "PASS — 14 games + 4 byes / 28 reciprocal active teams / 64 RBs / 192 windows / 56 active TD-receiving rows / no duplicates / role-share sanity"),
+        ("public_defense_status", "2026 Weeks 1–13 complete; nflverse Q1 rank blended with verified Sharp public Week 14 matchup rank for 30 active defenses"),
+        ("validation_status", "PASS — 15 games + 2 byes / 30 reciprocal active teams / 64 RBs / 192 windows / 60 active TD-receiving rows / no duplicates / role-share sanity"),
     ], columns=["key", "value"])
     status.to_csv(LIVE / "model_status.csv", index=False)
 
@@ -827,7 +832,7 @@ def main() -> int:
         "row_counts": {"current_week_model": len(model), "rb_window_board": len(board), "rb_td_receiving_outlook": len(td_receiving), "rb_window_game_log": len(game_log), "weekly_archive": len(weekly_archive), "weekly_results": len(results), "usage_leaders": len(usage), "matchup_pace": len(pace), "rb_roles": len(roles), "defense_monitor": len(defense), "defensive_injury_status": len(defensive_status)},
         "top10": top10, "latest_accuracy": latest_accuracy,
         "public_defense_worst": defense.sort_values("current_public_rush_def_rank", ascending=False).head(5)[["team", "current_q1_rush_yds_allowed_per_game", "current_public_rush_def_rank"]].to_dict("records"),
-        "validation": {"schedule_games": len(schedule), "schedule_team_rows": 2 * len(schedule), "bye_teams": sorted(model.loc[model.opponent.eq("BYE"), "team"].unique().tolist()), "reciprocal_alignment": True, "model_unique": not model.duplicated(["team", "player"]).any(), "board_unique": not board.duplicated(["team", "player", "window"]).any(), "game_log_unique": not game_log.duplicated(["game_id", "team", "window", "player_id"]).any(), "role_share_sanity": bool(model.groupby("team").final_carry_share.sum().between(0.679999, 0.940001).all()), "completed_game_reconciliation": True, "source_timestamp": REFRESH_CT, "sharp_proprietary_stale": True, "sharp_public_week13_current": True, "injury_reports_incomplete_for_sunday": True},
+        "validation": {"schedule_games": len(schedule), "schedule_team_rows": 2 * len(schedule), "bye_teams": sorted(model.loc[model.opponent.eq("BYE"), "team"].unique().tolist()), "reciprocal_alignment": True, "model_unique": not model.duplicated(["team", "player"]).any(), "board_unique": not board.duplicated(["team", "player", "window"]).any(), "game_log_unique": not game_log.duplicated(["game_id", "team", "window", "player_id"]).any(), "role_share_sanity": bool(model.groupby("team").final_carry_share.sum().between(0.679999, 0.940001).all()), "completed_game_reconciliation": True, "source_timestamp": REFRESH_CT, "sharp_proprietary_stale": True, "sharp_public_week14_current": True, "injury_reports_incomplete_for_sunday": True},
     }
     (LIVE / "weekly_refresh_summary.json").write_text(json.dumps(summary, indent=2, default=str), encoding="utf-8")
     print(json.dumps(summary, indent=2, default=str))
