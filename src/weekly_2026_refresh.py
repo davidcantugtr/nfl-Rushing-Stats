@@ -44,6 +44,7 @@ WEIGHTS = {
 DEFAULT_INJURY = "Official Week 16 player game-status report not yet filed for this matchup as of 2026-12-23 03:00 CT"
 INJURY = {
     "saquon barkley": ("DNP estimate (neck) — official Week 16 Monday report; game status pending", 0.70),
+    "will shipley": ("DNP estimate (abdomen) — official Week 16 Monday report; game status pending", 0.70),
     "josh jacobs": ("LIMITED estimate (finger/illness) — official Week 16 Tuesday report; game status pending", 0.88),
     "aaron jones": ("LIMITED estimate (knee) — official Week 16 Tuesday report; game status pending", 0.88),
 }

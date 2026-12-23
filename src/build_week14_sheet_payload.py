@@ -208,7 +208,7 @@ def group_dashboard():
         write(p, 5, 3, [["2026-12-23"]]),
         write(p, 5, 6, [['=COUNTIF($P$14:$P$23,"ELITE")']]),
         write(p, 5, 9, [['=COUNTIF($P$14:$P$23,"PRIME")']]),
-        write(p, 8, 0, [["DEFENSIVE FRESHNESS: Exact proprietary Sharp Rush Efficiency DEF remains the verified Week 4 snapshot and is STALE. Sharp's current public Week 16 matchup ranks were verified for all 32 defenses and are blended with nflverse Q1 rushing defense through finalized Week 15. INJURY TIMING: early short-week reports are filed; Saquon Barkley is reduced after a DNP estimate, Josh Jacobs and Aaron Jones are reduced after limited estimates, and final game-status designations remain pending."]]),
+        write(p, 8, 0, [["DEFENSIVE FRESHNESS: Exact proprietary Sharp Rush Efficiency DEF remains the verified Week 4 snapshot and is STALE. Sharp's current public Week 16 matchup ranks were verified for all 32 defenses and are blended with nflverse Q1 rushing defense through finalized Week 15. INJURY TIMING: early short-week reports are filed; Saquon Barkley and Will Shipley are reduced after DNP estimates, Josh Jacobs and Aaron Jones are reduced after limited estimates, and final game-status designations remain pending."]]),
         clear(p, 13, 23, 0, 19), write(p, 13, 0, top),
         write(p, 12, 6, [["Sharp W4 (stale)"]]),
         write(p, 24, 0, [["Sharp proprietary Week 4 — preserved / stale"]]),
