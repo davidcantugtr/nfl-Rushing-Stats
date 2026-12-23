@@ -1,12 +1,12 @@
 key,value
 season,2026
-current_target_week,15
-latest_completed_week,14
-last_model_refresh,2026-12-16
-next_scheduled_refresh,2026-12-23 03:00 CT
+current_target_week,16
+latest_completed_week,15
+last_model_refresh,2026-12-23
+next_scheduled_refresh,2026-12-30 03:00 CT
 timezone,America/Chicago
 scoring_version,v0.5 production candidate + 2026 live calibration
 source_repo,davidcantugtr/nfl-Rushing-Stats
 sharp_status,STALE — last verified 32/32 Week 4 snapshot on 2026-10-03; not guessed
-public_defense_status,2026 Weeks 1–14 complete; nflverse Q1 rank blended with verified Sharp public Week 15 matchup rank for all 32 defenses
+public_defense_status,2026 Weeks 1–15 complete; nflverse Q1 rank blended with verified Sharp public Week 16 matchup rank for all 32 defenses
 validation_status,PASS — 16 games / 32 reciprocal teams / 64 RBs / 192 windows / 64 active TD-receiving rows / no duplicates / role-share sanity

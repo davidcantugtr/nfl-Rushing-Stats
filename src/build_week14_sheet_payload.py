@@ -164,13 +164,13 @@ def group_pace_chunk(chunk):
 
 
 def group_definj():
-    df = pd.read_csv(LIVE / "defensive_injury_status_week15.csv")
+    df = pd.read_csv(LIVE / "defensive_injury_status_week16.csv")
     vals = []
     for _, r in df.iterrows():
         filed = r.report_state != "PENDING"
         vals.append([
             r.last_checked, r.season, r.week, r.game_id, r.team, r.opponent,
-            "TEAM REPORT STATUS", "", "All Units", "", "Week 15", r.report_state,
+            "TEAM REPORT STATUS", "", "All Units", "", "Week 16", r.report_state,
             "", "", "Pregame", "VERIFIED" if filed else "PENDING",
             r.source, r.source_updated,
             "Verified player limitations reflected when available; no boost from pending data",
@@ -178,8 +178,8 @@ def group_definj():
         ])
     sid = SHEET_IDS["Defensive Injury Live"]
     return [
-        {"copyPaste": {"source": {"sheetId": sid, "startRowIndex": 1691, "endRowIndex": 1692, "startColumnIndex": 0, "endColumnIndex": 20}, "destination": {"sheetId": sid, "startRowIndex": 1692, "endRowIndex": 1724, "startColumnIndex": 0, "endColumnIndex": 20}, "pasteType": "PASTE_FORMAT", "pasteOrientation": "NORMAL"}},
-        write(sid, 1692, 0, vals),
+        {"copyPaste": {"source": {"sheetId": sid, "startRowIndex": 1723, "endRowIndex": 1724, "startColumnIndex": 0, "endColumnIndex": 20}, "destination": {"sheetId": sid, "startRowIndex": 1724, "endRowIndex": 1756, "startColumnIndex": 0, "endColumnIndex": 20}, "pasteType": "PASTE_FORMAT", "pasteOrientation": "NORMAL"}},
+        write(sid, 1724, 0, vals),
     ]
 
 
@@ -196,24 +196,25 @@ def group_dashboard():
     for _, r in dash.iterrows():
         top.append([r["rank"], r["player"], r["team"], r["opponent"], r["depth_role"], r["backfield_type"], r["sharp_def_rank"], r["final_carry_share"], r["exp_q1_carries"], r["exp_player_q1_yds"], r["floor"], r["ceiling"], r["prob20_proxy"], r["prob25_proxy"], r["v05_candidate_score"], r["prime_label"], r.get("avg_rush_att_per_game"), r.get("opp_avg_ypc_allowed"), r.get("volume_x_ypc_proj_rush_yds")])
     acc = pd.read_csv(LIVE / "model_accuracy_2026.csv")
-    a = acc.loc[acc.Week.eq(14)].iloc[0]
+    a = acc.loc[acc.Week.eq(15)].iloc[0]
     counts = {
         "usage": len(pd.read_csv(LIVE / "rb_usage_leaders_2026.csv")),
         "pace": len(pd.read_csv(LIVE / "matchup_pace_2026.csv")),
     }
     p = SHEET_IDS["Prime RB Dashboard"]
     req = [
-        write(p, 2, 0, [["Weekly ranking of the backs most likely to dominate the opening quarter, plus a Week 15 volume × opponent-YPC full-game baseline."]]),
-        write(p, 5, 0, [["15"]]),
-        write(p, 5, 3, [["2026-12-16"]]),
+        write(p, 2, 0, [["Weekly ranking of the backs most likely to dominate the opening quarter, plus a Week 16 volume × opponent-YPC full-game baseline."]]),
+        write(p, 5, 0, [["16"]]),
+        write(p, 5, 3, [["2026-12-23"]]),
         write(p, 5, 6, [['=COUNTIF($P$14:$P$23,"ELITE")']]),
         write(p, 5, 9, [['=COUNTIF($P$14:$P$23,"PRIME")']]),
-        write(p, 8, 0, [["DEFENSIVE FRESHNESS: Exact proprietary Sharp Rush Efficiency DEF remains the verified Week 4 snapshot and is STALE. Sharp's current public Week 15 matchup ranks were verified for all 32 defenses and are blended with nflverse Q1 rushing defense through finalized Week 14. INJURY TIMING: Thursday and Saturday early official reports are filed; Kimani Vidal is reduced after a DNP, D'Andre Swift was full, and most Sunday/Monday game-status reports remain pending."]]),
+        write(p, 8, 0, [["DEFENSIVE FRESHNESS: Exact proprietary Sharp Rush Efficiency DEF remains the verified Week 4 snapshot and is STALE. Sharp's current public Week 16 matchup ranks were verified for all 32 defenses and are blended with nflverse Q1 rushing defense through finalized Week 15. INJURY TIMING: early short-week reports are filed; Saquon Barkley is reduced after a DNP estimate, Josh Jacobs and Aaron Jones are reduced after limited estimates, and final game-status designations remain pending."]]),
         clear(p, 13, 23, 0, 19), write(p, 13, 0, top),
+        write(p, 12, 6, [["Sharp W4 (stale)"]]),
         write(p, 24, 0, [["Sharp proprietary Week 4 — preserved / stale"]]),
-        write(p, 24, 8, [["Finalized public inputs through Week 14; most Week 15 game-status reports pending"]]),
+        write(p, 24, 8, [["Finalized public inputs through Week 15; Week 16 final game-status reports pending"]]),
         {"updateChartSpec": {"chartId": 748484740, "spec": {
-            "title": "Week 15 — Top 10 Expected Q1 Rushing Yards",
+            "title": "Week 16 — Top 10 Expected Q1 Rushing Yards",
             "basicChart": {
                 "chartType": "COLUMN",
                 "legendPosition": "NO_LEGEND",
@@ -227,13 +228,13 @@ def group_dashboard():
 
     td = SHEET_IDS["RB TD & Receiving Outlook"]
     req += [
-        write(td, 0, 2, [["WEEK 15 RB SCORING & RECEIVING OUTLOOK"]]),
-        write(td, 1, 2, [["Full-game model probabilities using finalized Weeks 1–14 usage, role concentration, pace, current public Week 15 DWEF context, YPC allowed, defensive injuries and player availability. Model-derived, not sportsbook-implied; receiving outputs are usage-led when opponent RB coverage is unavailable."]]),
+        write(td, 0, 2, [["WEEK 16 RB SCORING & RECEIVING OUTLOOK"]]),
+        write(td, 1, 2, [["Full-game model probabilities using finalized Weeks 1–15 usage, role concentration, pace, current public Week 16 DWEF context, YPC allowed, defensive injuries and player availability. Model-derived, not sportsbook-implied; receiving outputs are usage-led when opponent RB coverage is unavailable."]]),
     ]
 
     wd = SHEET_IDS["RB Window Dashboard"]
     req += [
-        write(wd, 1, 0, [["Week 15 live view. Q1, first-half and full-game projections use completed Week 14 evidence. Proprietary Sharp Week 4 values remain separately stale; verified public Week 15 matchup ranks are blended with current public Q1 defense. No market lines are invented."]]),
+        write(wd, 1, 0, [["Week 16 live view. Q1, first-half and full-game projections use completed Week 15 evidence. Proprietary Sharp Week 4 values remain separately stale; verified public Week 16 matchup ranks are blended with current public Q1 defense. No market lines are invented."]]),
     ]
     array_cols = "{'RB Window Board'!$E$5:$E$196,'RB Window Board'!$B$5:$B$196,'RB Window Board'!$C$5:$C$196,'RB Window Board'!$D$5:$D$196,'RB Window Board'!$G$5:$G$196,'RB Window Board'!$J$5:$J$196,'RB Window Board'!$R$5:$R$196,'RB Window Board'!$U$5:$U$196,'RB Window Board'!$Y$5:$Y$196,'RB Window Board'!$Z$5:$Z$196,'RB Window Board'!$AA$5:$AA$196,'RB Window Board'!$AB$5:$AB$196,'RB Window Board'!$AC$5:$AC$196,'RB Window Board'!$AF$5:$AF$196,'RB Window Board'!$AG$5:$AG$196,'RB Window Board'!$AH$5:$AH$196,'RB Window Board'!$AI$5:$AI$196,'RB Window Board'!$AJ$5:$AJ$196,'RB Window Board'!$AK$5:$AK$196,'RB Window Board'!$AL$5:$AL$196,'RB Window Board'!$AM$5:$AM$196}"
     for start, label in [(7, "Q1"), (21, "1H"), (35, "Full Game")]:
@@ -243,35 +244,35 @@ def group_dashboard():
 
     status = SHEET_IDS["System Status"]
     status_rows = [
-        ["Current target week", "15", "LIVE", "Official Week 15 slate: 16 games; no byes"],
-        ["Latest completed week", "14", "FINAL", "Weeks 1–14 finalized from nflverse play-by-play and snap counts"],
-        ["Official schedule", "Week 15", "VERIFIED", "16 games / 32 reciprocal team rows / correct sites / no byes"],
-        ["Last model refresh", "2026-12-16", "COMPLETE", "Week 15 model advanced from finalized Weeks 1–14 evidence"],
-        ["Next scheduled refresh", "2026-12-23 03:00 CT", "SCHEDULED", "Weekly production refresh"],
-        ["GitHub live feed", "davidcantugtr/nfl-Rushing-Stats/data/live", "PUBLISHING", "Week 15 validated source files"],
+        ["Current target week", "16", "LIVE", "Official Week 16 slate: 16 games; no byes"],
+        ["Latest completed week", "15", "FINAL", "Weeks 1–15 finalized from nflverse play-by-play and snap counts"],
+        ["Official schedule", "Week 16", "VERIFIED", "16 games / 32 reciprocal team rows / correct sites / no byes"],
+        ["Last model refresh", "2026-12-23", "COMPLETE", "Week 16 model advanced from finalized Weeks 1–15 evidence"],
+        ["Next scheduled refresh", "2026-12-30 03:00 CT", "SCHEDULED", "Weekly production refresh"],
+        ["GitHub live feed", "davidcantugtr/nfl-Rushing-Stats/data/live", "PUBLISHING", "Week 16 validated source files"],
         ["Sharp Rush Efficiency DEF", "STALE — last verified 32/32 Week 4 snapshot (2026-10-03); not guessed", "WARNING", "Proprietary value preserved separately"],
-        ["Current public defense", "Sharp public Week 15 ranks verified for all 32 defenses", "CURRENT", "Blended with nflverse Weeks 1–14 Q1 rank"],
+        ["Current public defense", "Sharp public Week 16 ranks verified for all 32 defenses", "CURRENT", "Blended with nflverse Weeks 1–15 Q1 rank"],
         ["Scoring model", "v0.5 production candidate + 2026 live calibration", "LIVE", "64 RBs / 192 windows / 64 active TD-receiving rows"],
-        ["Model accuracy", f"Week 14 graded: {a['Top-10 Overlap']:.0%} overlap / {a['Top-5 Avg Actual Q1 Yds']:.1f} top-5 avg / {a['20+ Hit Rate']:.0%} 20+ / {a['25+ Hit Rate']:.0%} 25+", "GRADED", f"MAE {a['MAE']:.2f}; Spearman {a['Spearman']:.3f}"],
-        ["Usage & pace", f"{counts['usage']:,} RB player-week rows / {counts['pace']:,} team-game rows", "FINAL", "Completed games only through Week 14"],
+        ["Model accuracy", f"Week 15 graded: {a['Top-10 Overlap']:.0%} overlap / {a['Top-5 Avg Actual Q1 Yds']:.1f} top-5 avg / {a['20+ Hit Rate']:.0%} 20+ / {a['25+ Hit Rate']:.0%} 25+", "GRADED", f"MAE {a['MAE']:.2f}; Spearman {a['Spearman']:.3f}"],
+        ["Usage & pace", f"{counts['usage']:,} RB player-week rows / {counts['pace']:,} team-game rows", "FINAL", "Completed games only through Week 15"],
         ["Google Sheet refresh", "All live and archive tabs written directly", "COMPLETE", "Historical rows and formatting retained"],
         ["Validation", "Schedule, reciprocal opponents, sites, duplicates, shares, reconciliation", "PASS", "16 games / 32 teams / 64 RBs / no duplicate player-game rows"],
     ]
     req += [clear(status, 5, 18, 0, 4), write(status, 5, 0, status_rows)]
 
     texts = [
-        (SHEET_IDS["Current Week Model"], 1, "Week 15 player projections using completed 2026 Weeks 1–14 evidence. Includes average rushing attempts/game, opponent average YPC allowed, and the full-game volume × YPC baseline."),
-        (SHEET_IDS["RB Window Board"], 1, "Week 15 live board: 64 RBs × Q1, 1H and Full Game = 192 rows. Proprietary Sharp Week 4 values remain stale; current Sharp public Week 15 matchup ranks and nflverse Q1 defense through Week 14 are labeled separately."),
-        (SHEET_IDS["RB Window Game Log"], 1, f"Finalized RB/FB Q1, 1H and Full Game results through completed Week 14 only — {len(pd.read_csv(LIVE / 'rb_window_game_log_2026.csv')):,} player-window rows; no partial games."),
-        (SHEET_IDS["RB Roles"], 1, "Week 15 RB depth roles and calibrated shares. Current-season usage through Week 14 is blended with current depth-chart priors; role-share sanity checks passed."),
-        (SHEET_IDS["Defense Monitor"], 2, "Current state: exact proprietary Sharp Rush Efficiency DEF last verified for all 32 teams on Oct. 3 (Week 4) is preserved and STALE. Verified Sharp public Week 15 matchup ranks are shown separately for all 32 defenses and blended with nflverse Q1 evidence through Week 14."),
-        (SHEET_IDS["Model Accuracy"], 2, "Season-long scorecard for frozen pregame predictions. Weeks 1–14 are graded from finalized Q1 play-by-play; Week 15 is the active publication."),
-        (SHEET_IDS["2026 Weekly Results"], 1, "Published player-level projection results through completed Week 14. Week 15 remains live and ungraded."),
-        (SHEET_IDS["Weekly Archive"], 2, "Every published weekly RB projection is preserved player by player before the live model advances. Week 14’s full 64-RB snapshot is frozen; existing historical rows remain intact."),
-        (SHEET_IDS["RB Usage Leaders"], 1, f"Verified RB/FB usage through completed Week 14 — {counts['usage']:,} player-week rows. Routes remain blank unless reliably available."),
-        (SHEET_IDS["RB Usage Leaders"], 2, "Finalized snap, target and rushing-usage ledger through Week 14; prior-week trends and team usage ranks are current for Week 15 decisions."),
-        (SHEET_IDS["Matchup Pace"], 1, f"Finalized pace and possession through completed Week 14 — {counts['pace']:,} team-game rows. No partial games included."),
-        (SHEET_IDS["Matchup Pace"], 2, "Final team possession and pace rows are loaded through Week 14. Week 15 matchup interpretation uses only completed observations; no future-week pace values are imputed."),
+        (SHEET_IDS["Current Week Model"], 1, "Week 16 player projections using completed 2026 Weeks 1–15 evidence. Includes average rushing attempts/game, opponent average YPC allowed, and the full-game volume × YPC baseline."),
+        (SHEET_IDS["RB Window Board"], 1, "Week 16 live board: 64 RBs × Q1, 1H and Full Game = 192 rows. Proprietary Sharp Week 4 values remain stale; current Sharp public Week 16 matchup ranks and nflverse Q1 defense through Week 15 are labeled separately."),
+        (SHEET_IDS["RB Window Game Log"], 1, f"Finalized RB/FB Q1, 1H and Full Game results through completed Week 15 only — {len(pd.read_csv(LIVE / 'rb_window_game_log_2026.csv')):,} player-window rows; no partial games."),
+        (SHEET_IDS["RB Roles"], 1, "Week 16 RB depth roles and calibrated shares. Current-season usage through Week 15 is blended with current depth-chart priors; role-share sanity checks passed."),
+        (SHEET_IDS["Defense Monitor"], 2, "Current state: exact proprietary Sharp Rush Efficiency DEF last verified for all 32 teams on Oct. 3 (Week 4) is preserved and STALE. Verified Sharp public Week 16 matchup ranks are shown separately for all 32 defenses and blended with nflverse Q1 evidence through Week 15."),
+        (SHEET_IDS["Model Accuracy"], 2, "Season-long scorecard for frozen pregame predictions. Weeks 1–15 are graded from finalized Q1 play-by-play; Week 16 is the active publication."),
+        (SHEET_IDS["2026 Weekly Results"], 1, "Published player-level projection results through completed Week 15. Week 16 remains live and ungraded."),
+        (SHEET_IDS["Weekly Archive"], 2, "Every published weekly RB projection is preserved player by player before the live model advances. Week 15’s full 64-RB snapshot is frozen; existing historical rows remain intact."),
+        (SHEET_IDS["RB Usage Leaders"], 1, f"Verified RB/FB usage through completed Week 15 — {counts['usage']:,} player-week rows. Routes remain blank unless reliably available."),
+        (SHEET_IDS["RB Usage Leaders"], 2, "Finalized snap, target and rushing-usage ledger through Week 15; prior-week trends and team usage ranks are current for Week 16 decisions."),
+        (SHEET_IDS["Matchup Pace"], 1, f"Finalized pace and possession through completed Week 15 — {counts['pace']:,} team-game rows. No partial games included."),
+        (SHEET_IDS["Matchup Pace"], 2, "Final team possession and pace rows are loaded through Week 15. Week 16 matchup interpretation uses only completed observations; no future-week pace values are imputed."),
     ]
     for sid, row, text in texts:
         req.append(write(sid, row, 0, [[text]]))
