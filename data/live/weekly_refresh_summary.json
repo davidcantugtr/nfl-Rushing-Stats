@@ -1,15 +1,15 @@
 {
-  "target_week": 16,
-  "completed_week": 15,
+  "target_week": 17,
+  "completed_week": 16,
   "row_counts": {
     "current_week_model": 64,
     "rb_window_board": 192,
     "rb_td_receiving_outlook": 64,
-    "rb_window_game_log": 3141,
-    "weekly_archive": 909,
-    "weekly_results": 909,
-    "usage_leaders": 1530,
-    "matchup_pace": 448,
+    "rb_window_game_log": 3366,
+    "weekly_archive": 973,
+    "weekly_results": 973,
+    "usage_leaders": 1639,
+    "matchup_pace": 480,
     "rb_roles": 96,
     "defense_monitor": 32,
     "defensive_injury_status": 32
@@ -17,143 +17,143 @@
   "top10": [
     {
       "rank": 1,
-      "player": "Tony Pollard",
-      "team": "TEN",
-      "opponent": "LV",
-      "exp_player_q1_yds": 27.7090915175938,
-      "v05_candidate_score": 86.97252739495798,
+      "player": "Bijan Robinson",
+      "team": "ATL",
+      "opponent": "NO",
+      "exp_player_q1_yds": 26.509257532984886,
+      "v05_candidate_score": 85.83656566771377,
       "prime_label": "ELITE",
-      "injury_status": "Official Week 16 player game-status report not yet filed for this matchup as of 2026-12-23 03:00 CT"
+      "injury_status": "Official Week 17 player game-status report not yet filed for this matchup as of 2026-12-30 03:00 CT"
     },
     {
       "rank": 2,
-      "player": "Derrick Henry",
-      "team": "BAL",
+      "player": "Jonathan Taylor",
+      "team": "IND",
       "opponent": "CLE",
-      "exp_player_q1_yds": 25.638026043388894,
-      "v05_candidate_score": 82.24499213445378,
-      "prime_label": "ELITE",
-      "injury_status": "Official Week 16 player game-status report not yet filed for this matchup as of 2026-12-23 03:00 CT"
+      "exp_player_q1_yds": 24.217991397718478,
+      "v05_candidate_score": 78.28973380820537,
+      "prime_label": "PRIME",
+      "injury_status": "Official Week 17 player game-status report not yet filed for this matchup as of 2026-12-30 03:00 CT"
     },
     {
       "rank": 3,
-      "player": "Bucky Irving",
-      "team": "TB",
-      "opponent": "ATL",
-      "exp_player_q1_yds": 21.221831965006892,
-      "v05_candidate_score": 76.95651121402119,
+      "player": "Derrick Henry",
+      "team": "BAL",
+      "opponent": "CIN",
+      "exp_player_q1_yds": 20.493151143409406,
+      "v05_candidate_score": 75.04182786305185,
       "prime_label": "PRIME",
-      "injury_status": "Official Week 16 player game-status report not yet filed for this matchup as of 2026-12-23 03:00 CT"
+      "injury_status": "Official Week 17 player game-status report not yet filed for this matchup as of 2026-12-30 03:00 CT"
     },
     {
       "rank": 4,
-      "player": "Bijan Robinson",
-      "team": "ATL",
-      "opponent": "TB",
-      "exp_player_q1_yds": 20.261649320753804,
-      "v05_candidate_score": 73.25856581512605,
-      "prime_label": "STRONG",
-      "injury_status": "Official Week 16 player game-status report not yet filed for this matchup as of 2026-12-23 03:00 CT"
+      "player": "Javonte Williams",
+      "team": "DAL",
+      "opponent": "NYG",
+      "exp_player_q1_yds": 20.122493944983137,
+      "v05_candidate_score": 74.08861337254902,
+      "prime_label": "PRIME",
+      "injury_status": "Official Week 17 player game-status report not yet filed for this matchup as of 2026-12-30 03:00 CT"
     },
     {
       "rank": 5,
       "player": "James Cook III",
       "team": "BUF",
-      "opponent": "DEN",
-      "exp_player_q1_yds": 20.47430276743894,
-      "v05_candidate_score": 72.75679319079691,
+      "opponent": "MIA",
+      "exp_player_q1_yds": 18.20419726726643,
+      "v05_candidate_score": 68.15555593137634,
       "prime_label": "STRONG",
-      "injury_status": "Official Week 16 player game-status report not yet filed for this matchup as of 2026-12-23 03:00 CT"
+      "injury_status": "Official Week 17 player game-status report not yet filed for this matchup as of 2026-12-30 03:00 CT"
     },
     {
       "rank": 6,
-      "player": "Jahmyr Gibbs",
-      "team": "DET",
-      "opponent": "NYG",
-      "exp_player_q1_yds": 18.430793976604857,
-      "v05_candidate_score": 70.16464587718164,
+      "player": "Tony Pollard",
+      "team": "TEN",
+      "opponent": "PIT",
+      "exp_player_q1_yds": 16.559149030937018,
+      "v05_candidate_score": 67.64623498039215,
       "prime_label": "STRONG",
-      "injury_status": "Official Week 16 player game-status report not yet filed for this matchup as of 2026-12-23 03:00 CT"
+      "injury_status": "Official Week 17 player game-status report not yet filed for this matchup as of 2026-12-30 03:00 CT"
     },
     {
       "rank": 7,
       "player": "Jaylen Warren",
       "team": "PIT",
-      "opponent": "CAR",
-      "exp_player_q1_yds": 20.90598999527094,
-      "v05_candidate_score": 70.01585123494283,
+      "opponent": "TEN",
+      "exp_player_q1_yds": 19.304550637918616,
+      "v05_candidate_score": 67.14166459485612,
       "prime_label": "STRONG",
-      "injury_status": "Official Week 16 player game-status report not yet filed for this matchup as of 2026-12-23 03:00 CT"
+      "injury_status": "Official Week 17 player game-status report not yet filed for this matchup as of 2026-12-30 03:00 CT"
     },
     {
       "rank": 8,
-      "player": "Jonathan Taylor",
-      "team": "IND",
-      "opponent": "CIN",
-      "exp_player_q1_yds": 18.512442866218418,
-      "v05_candidate_score": 68.73269813234054,
-      "prime_label": "STRONG",
-      "injury_status": "Official Week 16 player game-status report not yet filed for this matchup as of 2026-12-23 03:00 CT"
+      "player": "Jeremiyah Love",
+      "team": "ARI",
+      "opponent": "LV",
+      "exp_player_q1_yds": 12.79897538198298,
+      "v05_candidate_score": 65.98385773525244,
+      "prime_label": "WATCH",
+      "injury_status": "Official Week 17 player game-status report not yet filed for this matchup as of 2026-12-30 03:00 CT"
     },
     {
       "rank": 9,
-      "player": "Kenneth Walker III",
-      "team": "KC",
-      "opponent": "SF",
-      "exp_player_q1_yds": 17.13743433662154,
-      "v05_candidate_score": 67.56855776639297,
-      "prime_label": "STRONG",
-      "injury_status": "Official Week 16 player game-status report not yet filed for this matchup as of 2026-12-23 03:00 CT"
+      "player": "Chuba Hubbard",
+      "team": "CAR",
+      "opponent": "SEA",
+      "exp_player_q1_yds": 21.341893779938232,
+      "v05_candidate_score": 64.05779529411765,
+      "prime_label": "WATCH",
+      "injury_status": "Official Week 17 player game-status report not yet filed for this matchup as of 2026-12-30 03:00 CT"
     },
     {
       "rank": 10,
-      "player": "Javonte Williams",
-      "team": "DAL",
-      "opponent": "JAX",
-      "exp_player_q1_yds": 16.383691149408254,
-      "v05_candidate_score": 66.99840610084033,
-      "prime_label": "STRONG",
-      "injury_status": "Official Week 16 player game-status report not yet filed for this matchup as of 2026-12-23 03:00 CT"
+      "player": "Jahmyr Gibbs",
+      "team": "DET",
+      "opponent": "CHI",
+      "exp_player_q1_yds": 15.103950708388423,
+      "v05_candidate_score": 63.16041176470588,
+      "prime_label": "WATCH",
+      "injury_status": "Official Week 17 player game-status report not yet filed for this matchup as of 2026-12-30 03:00 CT"
     }
   ],
   "latest_accuracy": {
-    "Week": 15,
-    "Slate Date": "Week 15 slate",
+    "Week": 16,
+    "Slate Date": "Week 16 slate",
     "Model Version": "v0.5 production candidate",
-    "Elite Picks": 0,
-    "Prime Picks": 4,
+    "Elite Picks": 2,
+    "Prime Picks": 1,
     "Top-10 Overlap": 0.1,
-    "Top-5 Avg Actual Q1 Yds": 15.8,
-    "20+ Hit Rate": 0.1,
-    "25+ Hit Rate": 0.1,
-    "MAE": 9.8754240625,
-    "Spearman": 0.37550722119118296,
-    "Notes": "GRADED 2026-12-23 from nflverse Q1 play-by-play; top-10 metrics use frozen published Week 15 ranking"
+    "Top-5 Avg Actual Q1 Yds": 2.0,
+    "20+ Hit Rate": 0.2,
+    "25+ Hit Rate": 0.0,
+    "MAE": 9.629357265625,
+    "Spearman": 0.2700879667810402,
+    "Notes": "GRADED 2026-12-30 from nflverse Q1 play-by-play; top-10 metrics use frozen published Week 16 ranking"
   },
   "public_defense_worst": [
     {
       "team": "CLE",
-      "current_q1_rush_yds_allowed_per_game": 41.57142857142857,
+      "current_q1_rush_yds_allowed_per_game": 40.46666666666667,
       "current_public_rush_def_rank": 32
     },
     {
       "team": "LV",
-      "current_q1_rush_yds_allowed_per_game": 38.214285714285715,
+      "current_q1_rush_yds_allowed_per_game": 36.06666666666667,
       "current_public_rush_def_rank": 31
     },
     {
       "team": "NO",
-      "current_q1_rush_yds_allowed_per_game": 36.214285714285715,
+      "current_q1_rush_yds_allowed_per_game": 35.0,
       "current_public_rush_def_rank": 30
     },
     {
-      "team": "CAR",
-      "current_q1_rush_yds_allowed_per_game": 33.07142857142857,
+      "team": "IND",
+      "current_q1_rush_yds_allowed_per_game": 33.93333333333333,
       "current_public_rush_def_rank": 29
     },
     {
-      "team": "ATL",
-      "current_q1_rush_yds_allowed_per_game": 32.92857142857143,
+      "team": "DAL",
+      "current_q1_rush_yds_allowed_per_game": 33.6,
       "current_public_rush_def_rank": 28
     }
   ],
@@ -167,9 +167,10 @@
     "game_log_unique": true,
     "role_share_sanity": true,
     "completed_game_reconciliation": true,
-    "source_timestamp": "2026-12-23 03:00 CT",
+    "source_timestamp": "2026-12-30 03:00 CT",
     "sharp_proprietary_stale": true,
-    "sharp_public_week16_current": true,
-    "injury_reports_incomplete_for_sunday": true
+    "sharp_public_week16_stale": true,
+    "current_public_substitute": true,
+    "week17_injury_reports_pending": true
   }
 }
